@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Главная
+{% endblock %}
+
+{% block content %}
+<section class="slider">
+        <div class="sliders">
+            <div class="slide active" style="background-image: url('{% static "assets\img(6).webp" %}')"></div>
+            <div class="slide" style="background-image: url('{% static "assets\img(5).jpg" %}')"></div>
+            <div class="slide" style="background-image: url('{% static "assets\img(2).webp" %}')"></div>
+            <div class="slide" style="background-image: url('{% static "assets\img(4).jpg" %}')"></div>
+        </div>
+        <div class="nav-button">
+            <button class="prev">←</button>
+            <button class="next">→</button>
+        </div>
+</section>
+<main class="container">
+    <section class="applications">
+        {% for application in applications %}
+        <div class="application">
+            <h2>Заявление {{ application.pk_application }}</h2>
+            {% if request.user.is_staff %}
+            <p>{{ application.fk_userapp.fk_user.last_name }} {{ application.fk_userapp.fk_user.first_name }} {{ application.fk_userapp.middlename }}</p>
+            {% endif %}
+            <p>Курс: {{ application.fk_course.title }}</p>
+            <p>Дата: {{ application.date_time }}</p>
+            <p>Оплата: {{ application.fk_pay.title }}</p>
+            {% if request.user.is_staff %}
+              <form method="post">
+                {% csrf_token %}
+                <select name="id_status">
+                  {% for status in statuses %}
+                    {% if application.fk_status_id == 1 %}
+                      {% if status.pk_status == 1 or status.pk_status == 2 %}
+                        <option value="{{ status.pk_status }}"
+                        {% if status.pk_status == application.fk_status_id %} selected {% endif %}>
+                          {{ status.title }}
+                        </option>
+                      {% endif %}
+                    {% endif %}
+                    {% if application.fk_status_id == 2 %}
+                      {% if status.pk_status == 2 or status.pk_status == 3 %}
+                        <option value="{{ status.pk_status }}"
+                        {% if status.pk_status == application.fk_status_id %} selected {% endif %}>
+                          {{ status.title }}
+                        </option>
+                      {% endif %}
+                    {% endif %}
+                  {% endfor %}
+                </select>
+                <button name="id_application" value="{{ application.pk_application }}">Применить</button>
+              </form>
+              {% if application.fk_status_id == 3 %}
+              <p>Статус: {{ application.fk_status.title }}</p>
+              {% endif %}
+            {% else %}
+            <p>Статуc: {{ application.fk_status.title }}</p>
+            {% if application.fk_status_id == 3 %}
+              {% if application.comment != null %}
+              <form method="post">
+                  {% csrf_token %}
+                <textarea name="comment">{% if application.comment %}{{ application.comment }}{% endif %}</textarea>
+                <button name="id_application" value="{{ application.pk_application }}">Отправить</button>
+              </form>
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+  <div class="pagination">
+    {% if curr_page in curr_page.has_previous %}
+      <a href="?page={{ curr_page.previous_number_page }}">назад</a>
+    {% endif %}
+    {% for num in curr_page.paginator.page_range %}
+      {% if curr_page.number == num %}
+      {{ num }}
+      {% else %}
+      <a href="?page={{ num }}">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if curr_page.has_next %}
+    <a href="?page={{ curr_page.next_number_page }}"></a>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

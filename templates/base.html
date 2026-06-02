@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}"/>
+    <title>
+        {% block title %}
+        {% endblock %}
+    </title>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a class="logo" href="{% url 'main' %}">
+                <img src="{% static 'assets\logo.png' %}">
+            </a>
+            <div class="nav-menu">
+                <a class="nav-link" href="{% url 'main' %}">Главная</a>
+                {% if request.user.is_authenticated %}
+                    {% if request.user.is_staff != 1 %}
+                    <a class="nav-link" href="{% url 'application' %}">Подать заявку</a>
+                    {% endif %}
+                    <a class="nav-link" href="{% url 'logout' %}">Выход</a>
+                {% else %}
+                <a class="nav-link" href="{% url 'login' %}">Войти</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer class="footer">
+        <div class="container">
+            <div class="text-footer">
+            <p>Наше местонахождение: Адрес головного офиса: г. Москва, ул. Большая Ордынка, д. 15</p> <br>
+            <p>Телефон горячей линии: +7 (495) 123-45-67</p><br>
+            <p>Если возникли вопросы или пожелания, позвоните нам. Ответим оперативно и подробно.</p> 
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'js\base.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}
+Регистрация
+{% endblock %}
+
+{% block content %}
+<main class="box-container">
+    <div class="application">
+        <form method="post">
+            {% csrf_token %}
+            <h2>Регистрация</h2>
+            {% if errors %}
+                <div class="error-box">
+                    {{ errors }}
+                </div>
+            {% endif %}
+            <input name="lastname" type="text" placeholder="Введите фамилию" required>
+            <input name="firstname" type="text" placeholder="Введите Имя" required>
+            <input name="middlename" type="text" placeholder="Введите Отчество">
+            <input name="phone" type="tel" placeholder="Введите номер телефона" required>
+
+            <input name="username" type="text" placeholder="Введите логин" required>
+            {% if errors.username %}
+                <div class="error-message">{{ errors.username }}</div>
+            {% endif %}
+            <input name="email" type="email" placeholder="Введите email" required>
+            <input name="password" type="password" placeholder="Введите пароль" required>
+            {% if errors.password %}
+                <div class="error-message">{{ errors.password }}</div>
+            {% endif %}
+            <button>Зарегистрироваться</button>
+            <div>
+                <a class="link" href="{% url 'login'%}">Есть аккаунт??? Входи здесь!!!</a>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

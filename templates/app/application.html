@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}
+Создать заявку
+{% endblock %}
+
+{% block content %}
+<main class="box-container">
+    <div class="application">
+        <form method="post">
+            {% csrf_token %}
+            <h2>Создать заявку</h2>
+            <select name="id_course">
+                {% for course in courses %}
+                <option value="{{ course.pk_course }}">
+                    {{ course.title }}
+                </option>
+                {% endfor %}
+            </select>
+            <input name="date_time" type="date" required>
+            <select name="id_pay">
+                {% for pay in pays %}
+                <option value="{{ pay.pk_pay }}">
+                    {{ pay.title }}
+                </option>
+                {% endfor %}
+            </select>
+            <button name="add">Отправить</button>
+        </form>
+    </div>
+</main>
+{% endblock %}
